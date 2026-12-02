@@ -1,0 +1,1 @@
+ALTER TABLE tasks ADD COLUMN next_due_date TEXT;

@@ -1,0 +1,85 @@
+/* todos os elementos com class container estão padronizados em style.css */
+
+nav {
+  width: 16%;
+  align-self: flex-start;
+  overflow-y: auto;
+  max-height: 100%;
+  user-select: none;
+}
+
+.nav-category {
+  display: flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 1.3em;
+  cursor: pointer;
+  align-self: flex-start;
+  color: rgb(2, 34, 65);
+  list-style: none;
+}
+
+.nav-management-category {
+  color: rgb(87, 0, 0);
+  margin-top: 30px;
+  border-left: 2px solid rgb(87, 0, 0);
+  padding-left: 3px;
+  font-size: 1.2em;
+}
+
+nav details ul li {
+  margin-left: 10px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 1.1em;
+  align-self: flex-start;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sub-title {
+  padding: 0 5px;
+  border-radius: 10px;
+}
+
+.highlighted {
+  background-color: #fff3cd;
+  color: #333;
+}
+
+.badge {
+  background-color: #444;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+  margin-left: 3px;
+}
+
+.badge-cat {
+  background-color: #3498db;
+}
+
+.badge.badge-today {
+  background-color: #e67e22;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(230, 126, 34, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(230, 126, 34, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(230, 126, 34, 0);
+  }
+}

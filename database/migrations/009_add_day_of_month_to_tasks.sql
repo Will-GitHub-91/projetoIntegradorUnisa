@@ -1,0 +1,1 @@
+ALTER TABLE tasks ADD COLUMN day_of_month INTEGER;

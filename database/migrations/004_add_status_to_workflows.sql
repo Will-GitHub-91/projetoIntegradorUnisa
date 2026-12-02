@@ -1,0 +1,1 @@
+ALTER TABLE workflows ADD COLUMN status TEXT CHECK(status IN ('active', 'canceled')) NOT NULL DEFAULT 'active';

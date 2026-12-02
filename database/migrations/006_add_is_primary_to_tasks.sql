@@ -1,0 +1,1 @@
+ALTER TABLE tasks ADD COLUMN is_primary INTEGER DEFAULT 0 CHECK(is_primary IN (0, 1));

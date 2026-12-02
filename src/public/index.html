@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles//components/nav.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+    <link rel="stylesheet" href="styles/panel.css" />
+    <link rel="stylesheet" href="./styles/people.css" />
+    <link rel="stylesheet" href="./styles/modals.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script type="module" src="./scripts/components/nav.js" defer></script>
+    <script type="module" src="./scripts/main.js" defer></script>
+  </head>
+
+  <body>
+    <div class="layout">
+      <nav class="container"></nav>
+
+      <main>
+        <div class="container" id="tasks-container">
+          <div class="list-header">
+            <h2 id="list-title">
+              Lista de tarefas -
+              <span id="title-category"></span> -
+              <span id="title-subcategory"></span>
+            </h2>
+            <button id="toggle-completed" class="btn-icon" title="Alternar visualização de tarefas concluídas">
+              <i class="fas"></i>
+            </button>
+          </div>
+
+          <div id="category-stats-bar" class="category-stats-bar hidden">
+            <span class="stats-item count-item">📋 <strong id="cat-task-count">0</strong> tarefas</span>
+            <span class="stats-divider">•</span>
+            <span class="stats-item time-item"
+              >⏱️ Tempo estimado: <strong id="cat-task-time">0 min</strong></span
+            >
+          </div>
+
+          <ul id="tasks-list"></ul>
+          <ul id="people-list" class="hidden"></ul>
+          <ul id="workflows-list" class="hidden"></ul>
+        </div>
+
+        <div class="container" id="tasks-panel">
+          <h2 id="panel-title">Adicionar tarefa</h2>
+
+          <div id="task-form-wrapper">
+            <form>
+              <label for="add-task-input">Nova tarefa</label>
+              <input
+                type="text"
+                name="title"
+                id="add-task-input"
+                class="input-data-entry"
+                placeholder="Digite a tarefa"
+              />
+              <label for="add-estimate-input">Estimativa de conclusão</label>
+              <input
+                type="number"
+                name="time_estimate"
+                id="add-estimate-input"
+                class="input-data-entry"
+                placeholder="Digite os minutos"
+              />
+
+              <label for="add-deadline-input" class="deadline-field">Prazo</label>
+              <input
+                type="date"
+                name="task_deadline"
+                id="add-deadline-input"
+                class="input-data-entry deadline-field"
+              />
+
+              <label for="add-date-input" class="scheduled-field hidden">Data do agendamento</label>
+              <input
+                type="date"
+                name="scheduled_date"
+                id="add-date-input"
+                class="input-data-entry scheduled-field hidden"
+              />
+
+              <label for="add-time-input" class="scheduled-field hidden">Horário</label>
+              <input
+                type="time"
+                name="scheduled_time"
+                id="add-time-input"
+                class="input-data-entry scheduled-field hidden"
+              />
+
+              <label for="add-day-month-input" class="monthly-field hidden">Dia do mês para execução</label>
+              <input
+                type="number"
+                name="day_of_month"
+                id="add-day-month-input"
+                class="input-data-entry monthly-field hidden"
+                min="1"
+                max="31"
+                placeholder="Ex: 5"
+              />
+
+              <input type="submit" value="Adicionar" class="input-submit" id="confirm-add-task" />
+
+              <div id="total-stats" class="gray-border-botton">
+                <p>Tarefas: <span id="total-tasks">0</span></p>
+                <p>Concluídas: <span id="completed-tasks">0</span></p>
+              </div>
+              <div id="total-time" class="gray-border-botton">
+                <p>Total Estimado: <span id="total-estimate-time">0</span></p>
+                <p>Total Estendido: <span id="total-extended-time">0</span></p>
+              </div>
+              <div id="time-availability">
+                <p>Hora Inicial: <span id="start-time">15:00</span></p>
+                <p>Hora Final: <span id="end-time">14:00</span><span id="time-context"></span></p>
+                <p>Tempo Disponível: <span id="available-minutes">0</span></p>
+                <p>Faixa de Eficiência: <span id="efficiency-range">0%</span></p>
+                <p>Tempo Válido: <span id="valid-minutes">0</span></p>
+                <p><span id="time-message"></span></p>
+              </div>
+            </form>
+          </div>
+
+          <div id="people-form-wrapper" class="hidden">
+            <form id="form-add-person">
+              <label for="add-person-name">Nome completo</label>
+              <input
+                type="text"
+                id="add-person-name"
+                class="input-data-entry"
+                placeholder="Digite o nome do contato"
+                required
+              />
+
+              <label for="add-person-context">Contexto</label>
+              <select id="add-person-context" class="input-data-entry">
+                <option value="personal">Pessoal</option>
+                <option value="work">Trabalho</option>
+              </select>
+
+              <label for="add-person-position">Cargo / Função</label>
+              <input
+                type="text"
+                id="add-person-position"
+                class="input-data-entry"
+                placeholder="preenchimento opcional"
+              />
+
+              <input type="submit" value="Salvar Contato" class="input-submit" id="confirm-add-person" />
+            </form>
+          </div>
+
+          <div id="workflow-form-wrapper" class="hidden">
+            <form id="form-add-workflow">
+              <label for="add-workflow-title"> Título do Fluxo / Processo </label>
+              <input type="text" id="add-workflow-title" class="input-data-entry" />
+
+              <button id="btn-new-workflow" class="input-submit">Criar novo fluxo</button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <section class="modals">
+      <output id="toast-container" class="toast-hidden" role="status">
+        <span id="toast-message"></span>
+        <button id="toast-close" aria-label="Fechar mensagem">&times;</button>
+      </output>
+
+      <div id="popover-schedule" class="popover-hidden">
+        <div class="popover-content">
+          <h4>Agendar Tarefa</h4>
+          <div class="popover-fields">
+            <div class="field-group">
+              <label for="sched-date">Data</label>
+              <input type="date" id="sched-date" />
+            </div>
+            <div class="field-group">
+              <label for="sched-time">Hora</label>
+              <input type="time" id="sched-time" value="09:00" />
+            </div>
+          </div>
+          <div class="popover-actions">
+            <button id="btn-cancel-sched" class="btn-secondary">Cancelar</button>
+            <button id="btn-confirm-sched" class="btn-primary">Confirmar</button>
+          </div>
+        </div>
+        <div class="popover-arrow"></div>
+      </div>
+
+      <div id="popover-delegate" class="popover-hidden">
+        <div class="popover-content">
+          <h4>Delegar Tarefa</h4>
+          <div class="popover-fields" style="flex-direction: column">
+            <div class="field-group">
+              <label for="delegate-person-select">Pessoa Responsável</label>
+              <select id="delegate-person-select"></select>
+            </div>
+            <div class="field-group">
+              <label for="delegate-deadline">Prazo para entrega</label>
+              <input type="date" id="delegate-deadline" />
+            </div>
+          </div>
+          <div class="popover-actions">
+            <button id="btn-cancel-delegate" class="btn-secondary">Cancelar</button>
+            <button id="btn-confirm-delegate" class="btn-primary">Confirmar</button>
+          </div>
+        </div>
+        <div class="popover-arrow"></div>
+      </div>
+    </section>
+    <footer>
+      <p>Desenvolvido por Willian Figueiredo Fachetti</p>
+    </footer>
+  </body>
+</html>

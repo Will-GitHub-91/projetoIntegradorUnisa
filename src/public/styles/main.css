@@ -1,0 +1,585 @@
+/* todos os elementos com class container estão padronizados em style.css */
+
+main {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  gap: 20px;
+}
+
+#tasks-container {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+}
+
+#tasks-list,
+#workflows-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+#list-title {
+  flex: 1;
+  text-align: center;
+}
+
+#list-title span {
+  text-transform: capitalize;
+}
+
+.btn-icon {
+  min-width: 17px;
+  background: none;
+  border: none;
+  transition:
+    opacity 0.2s,
+    color 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.btn-icon:hover {
+  color: blue;
+}
+
+.btn-icon.active {
+  color: blue;
+}
+
+.task-item,
+.workflow-item {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  width: 100%;
+  font-size: 1.2rem;
+  border-bottom: 1px solid rgba(125, 125, 125, 0.2);
+}
+
+.task-item:hover,
+.workflow-item:hover {
+  background-color: rgba(190, 206, 255, 0.5);
+}
+
+.subtask-item,
+.step-item {
+  padding-right: 0;
+  padding-left: 5px;
+  padding-bottom: 1px;
+  border-bottom: none;
+}
+
+.subtask-item:hover,
+.step-item:hover {
+  background-color: transparent;
+}
+
+.task-main,
+.workflow-main {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.task-main input[type="checkbox"],
+.workflow-main input[type="checkbox"] {
+  width: 15px;
+  aspect-ratio: 1/1;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.task-main input[type="checkbox"]:checked + details .task-title-span,
+.workflow-main input[type="checkbox"]:checked + details .workflow-title-span {
+  text-decoration: line-through;
+  color: #888;
+  opacity: 0.7;
+}
+
+.task-main details summary,
+.workflow-main details summary {
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.task-item:has(> .task-main > details:not([open]) .subtask-item) {
+  border-bottom: 1px dashed blue;
+}
+
+.task-item:has(> .task-main > details[open]) {
+  background: rgb(225, 231, 252);
+}
+
+details[open] > summary {
+  position: sticky;
+  padding: 2px;
+  top: 0;
+  z-index: 10;
+  background: rgb(225, 231, 252);
+  font-weight: 800;
+}
+
+.editable-date,
+.editable-time {
+  padding: 2px;
+  border-radius: 5px;
+  align-self: center;
+  white-space: nowrap;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.editable-date {
+  background-color: rgba(255, 240, 105, 0.2);
+  min-width: 100px;
+}
+
+.editable-time {
+  background-color: rgba(255, 105, 105, 0.2);
+}
+
+.editable-date:empty::before,
+.editable-time:empty::before {
+  content: "----";
+  color: #555;
+}
+
+.delegate-deadline-span,
+.delegate-person-name {
+  align-self: center;
+  white-space: nowrap;
+}
+
+.delegate-deadline-span {
+  color: #3498db;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.delegate-person-name {
+  background: #444;
+  color: #eee;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.task-deadline-span {
+  background-color: #f1f5f9;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: text;
+  transition: all 0.2s ease;
+}
+
+.task-deadline-span:hover {
+  background-color: #e2e8f0;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.task-rhythm-badge {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #bae6fd;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.task-rhythm-badge.expired {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.monthly-day-badge {
+  background-color: #e2e8f0;
+  color: #4a5568;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  margin-right: 8px;
+  align-self: center;
+  white-space: nowrap;
+}
+
+.task-title-span,
+.workflow-title-span,
+.estimate-span,
+.editable-date,
+.editable-time {
+  cursor: text;
+  transition: background 0.2s;
+}
+
+.task-title-span:hover,
+.workflow-title-span:hover,
+.estimate-span:hover,
+.editable-date:hover,
+.editable-time:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  outline: 1px dashed #666;
+}
+
+.task-title summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[contenteditable="true"] {
+  background-color: #2c3e50 !important;
+  outline: 2px solid #3498db !important;
+  color: #fff;
+  min-width: 20px;
+  display: inline-block;
+}
+
+.editable-date[contenteditable="true"] {
+  min-width: 100px;
+}
+
+.editable-time[contenteditable="true"] {
+  min-width: 50px;
+}
+
+.task-title,
+.workflow-title {
+  flex-grow: 1;
+}
+
+.task-title-container,
+.workflow-title-container {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+}
+
+.task-title-span,
+.workflow-title-span {
+  padding: 0 3px;
+  border-radius: 5px;
+}
+
+.task-title-span:focus,
+.workflow-title-span:focus {
+  background-color: #a8e2ff;
+}
+
+.task-estimates {
+  display: flex;
+  gap: 10px;
+}
+
+.path-active .wf-branch-span {
+  background-color: #00c851;
+  color: #fff;
+}
+
+.wf-question-span {
+  font-weight: 600;
+  background-color: transparent;
+}
+
+.workflow-branch:not(.path-active) .wf-branch-span {
+  font-weight: normal;
+  background-color: #407cff;
+  color: #fff;
+}
+
+.wf-task-span {
+  font-weight: normal;
+  background-color: transparent;
+}
+
+.data-display-span {
+  display: inline-block;
+  font-size: 0.8em;
+  padding: 0 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  color: #888;
+  min-width: 37.31px;
+  max-width: 43.14px;
+  text-align: center;
+  user-select: none;
+  align-self: flex-start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.estimate-span,
+.extended-estimate-span {
+  align-self: center;
+}
+
+.task-actions,
+.workflow-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.task-actions button,
+.workflow-actions button {
+  width: 21px;
+  background: none;
+  border: none;
+}
+
+.task-actions button i,
+.workflow-actions button i {
+  font-style: normal;
+  font-size: 1.2em;
+}
+
+.popover-menu {
+  position: absolute;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.menu-item {
+  padding: 10px 15px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.menu-item:hover {
+  background-color: #f5f5f5;
+}
+
+#tasks-panel {
+  max-width: 258px;
+  align-self: flex-start;
+  align-items: center;
+}
+
+#tasks-panel form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+#tasks-panel form label {
+  margin: 5px 0 5px 0;
+  font-size: 1em;
+  font-weight: 800px;
+}
+
+#tasks-panel #total-stats {
+  display: flex;
+  margin-top: 10px;
+  justify-content: center;
+  font-size: 1em;
+  padding-bottom: 5px;
+}
+
+#total-stats #total-tasks {
+  border-right: 1px solid #222;
+  margin-right: 10px;
+  padding-right: 10px;
+}
+
+#tasks-panel #total-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  font-size: 1em;
+  gap: 3px;
+}
+
+#tasks-panel #time-availability {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+#tasks-panel #time-availability p {
+  white-space: nowrap;
+  text-align: center;
+}
+
+.stat-positive {
+  color: #00c851;
+}
+
+.stat-warning {
+  color: #0051ff;
+  font-weight: bold;
+}
+
+.stat-critical {
+  color: #ff9900;
+  font-weight: bold;
+}
+
+.stat-negative {
+  color: #ff4444;
+  font-weight: bold;
+}
+
+#total-extended-time,
+#valid-minutes {
+  transition: color 0.3s ease;
+  padding: 0 3px;
+  border-radius: 5px;
+}
+
+#time-message {
+  padding: 0 3px;
+  white-space: pre-line;
+  text-align: center;
+  font-weight: 800;
+}
+
+#time-context {
+  cursor: help;
+}
+
+ul.branch-chosen > .workflow-branch:not(.path-active) {
+  opacity: 0;
+  max-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  transition: all 0.25s ease-in-out;
+}
+
+.workflow-branch {
+  transition: all 0.25s ease-in-out;
+  opacity: 1;
+  visibility: visible;
+  max-height: 1200px;
+}
+
+.task-primary {
+  position: relative;
+  background-color: rgba(255, 193, 7, 0.25) !important;
+  border-left: 5px solid #ffbf00 !important;
+  box-shadow: 0 2px 8px rgba(255, 193, 7, 0.15);
+  transition: all 0.3s ease;
+}
+
+.task-primary .task-title-span {
+  font-weight: 600;
+  color: #212529;
+}
+
+.task-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: inherit;
+  animation: heroic-pulse 2s infinite ease-in-out;
+}
+
+@keyframes heroic-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.2);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(255, 193, 7, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+  }
+}
+
+.task-postponed {
+  opacity: 0.6;
+  filter: grayscale(50%);
+}
+
+.task-item.task-paused {
+  opacity: 0.6;
+  filter: grayscale(40%);
+  background-color: var(--bg-paused, rgba(0, 0, 0, 0.03));
+  border-left: 3px dashed var(--color-paused, #888888);
+}
+
+.task-item.task-paused .task-title {
+  font-style: italic;
+}
+
+.category-stats-bar {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 8px 16px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: #64748b;
+  box-shadow: 0 1px 2px rgba(70, 36, 36, 0.03);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.category-stats-bar .stats-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.category-stats-bar .stats-item strong {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.category-stats-bar .stats-divider {
+  color: #cbd5e1;
+  font-weight: bold;
+  user-select: none;
+}

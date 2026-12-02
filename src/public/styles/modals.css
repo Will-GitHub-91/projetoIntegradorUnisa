@@ -1,0 +1,153 @@
+#toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+#toast-container.toast-hidden {
+  opacity: 0;
+  transform: translateY(100px);
+  pointer-events: none;
+}
+
+#toast-container.success {
+  background-color: #00c851;
+  color: white;
+}
+#toast-container.error {
+  background-color: #ff4444;
+  color: white;
+}
+
+#toast-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+#popover-schedule,
+#popover-delegate {
+  position: absolute;
+  background: #2c2c2c;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 15px;
+  width: 260px;
+  z-index: 1000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  color: #eee;
+}
+
+.popover-hidden {
+  display: none !important;
+}
+
+.popover-content h4 {
+  margin: 0 0 12px 0;
+  font-size: 0.9rem;
+  color: #3498db;
+}
+
+.popover-fields {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.field-group label {
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+  color: #bbb;
+}
+
+.field-group input {
+  background: #1e1e1e;
+  border: 1px solid #444;
+  color: white;
+  padding: 5px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.popover-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.popover-actions button {
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  border: none;
+}
+
+.btn-primary {
+  background: #3498db;
+  color: white;
+}
+.btn-secondary {
+  background: #444;
+  color: #ccc;
+}
+
+.popover-arrow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #2c2c2c;
+  border-left: 1px solid #444;
+  border-top: 1px solid #444;
+  transform: rotate(45deg);
+  top: -6px;
+  left: 20px;
+}
+
+#popover-delegate select,
+#popover-delegate input {
+  background: #1e1e1e;
+  border: 1px solid #444;
+  color: white;
+  padding: 6px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+#popover-delegate .field-group {
+  margin-bottom: 12px;
+}
+
+#popover-delegate .field-group:last-child {
+  margin-bottom: 15px;
+}
+
+#delegate-person-select::-webkit-scrollbar {
+  width: 6px;
+}
+#delegate-person-select::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}

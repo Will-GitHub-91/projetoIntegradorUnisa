@@ -1,0 +1,9 @@
+#workflow-title-group {
+  padding-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+#add-workflow-title {
+  flex-grow: 1;
+}

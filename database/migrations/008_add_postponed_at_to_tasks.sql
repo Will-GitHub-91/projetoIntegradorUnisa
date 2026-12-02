@@ -1,0 +1,1 @@
+ALTER TABLE tasks ADD COLUMN postponed_at DATETIME;

@@ -1,0 +1,126 @@
+#people-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 5px;
+  width: 100%;
+  overflow-y: auto;
+}
+
+.person-item {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.2s,
+    opacity 0.3s;
+}
+
+.person-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.person-item.inactive {
+  opacity: 0.6;
+  background-color: #f9f9f9;
+  filter: grayscale(0.5);
+}
+
+.person-item.inactive .editable-person-name {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.person-info {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 1rem;
+}
+
+.person-status-toggle {
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: color 0.2s;
+}
+
+.fa-check-circle {
+  color: #28a745;
+}
+.fa-times-circle {
+  color: #dc3545;
+}
+
+.person-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.editable-person-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #333;
+  outline: none;
+}
+
+.editable-person-position {
+  font-size: 0.85rem;
+  color: #666;
+  font-style: italic;
+  outline: none;
+}
+
+.person-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.badge-context {
+  padding: 4px 10px;
+  min-width: 75px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.badge-context.work {
+  background-color: #e3f2fd;
+  color: #0d47a1;
+}
+
+.badge-context.personal {
+  background-color: #f3e5f5;
+  color: #4a148c;
+}
+
+.btn-delete-person {
+  background: none;
+  border: none;
+  color: #ff4d4d;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 5px;
+  transition: color 0.2s;
+}
+
+.btn-delete-person:hover {
+  color: #b30000;
+}
+
+.empty-list-message {
+  text-align: center;
+  color: #999;
+  padding: 2rem;
+  font-style: italic;
+}
